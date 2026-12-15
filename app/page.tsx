@@ -14,6 +14,7 @@ import ArticleListItem from "@/components/ArticleListItem";
 import SectionHeading from "@/components/SectionHeading";
 import LineCta from "@/components/LineCta";
 import WinterFeature from "@/components/WinterFeature";
+import EntrancePrepFeature from "@/components/EntrancePrepFeature";
 import Eyebrow from "@/components/Eyebrow";
 import PrBadge from "@/components/PrBadge";
 
@@ -122,6 +123,11 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* 高校入学準備の枠（2026-12-15）。冬特集とは別枠で、lib/entrancePrep.ts の期間（2026-12-21〜2027-01-31）だけ出る。
+          期間外は何も描画しないので、下の冬特集と以降の構成はそのまま。ハブページ /entrance-prep への入口だけの短い枠なので、
+          リンク集の長い冬特集より上に置く */}
+      <EntrancePrepFeature />
 
       {/* 特集枠（2026-11-19）。大会期間は神宮大会版、11/25 以降は冬の体づくり特集。中身と切り替えは components/WinterFeature.tsx。
           リードの直後に置く: スマホでリードの次に目に入り、研究メディアの顔（リード）は先頭のまま、
