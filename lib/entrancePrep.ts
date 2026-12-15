@@ -21,7 +21,7 @@ export const ENTRANCE_PREP_ARTICLE_PATH = "/entrance-prep/strong-school";
  * 終了日の翌日（2027-02-01）からトップの枠だけが自動で消える。ハブページと入口記事は残る。
  * 延長・前倒しはこの2行を書き換える。
  */
-export const ENTRANCE_PREP_TOP_START = "2026-12-21";
+export const ENTRANCE_PREP_TOP_START = "2026-12-16";
 export const ENTRANCE_PREP_TOP_END = "2027-01-31";
 
 export function isEntrancePrepTopVisible(now: Date): boolean {
