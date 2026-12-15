@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getPosts } from "@/lib/wordpress";
 import { HUBS } from "@/lib/hubs";
+import { ENTRANCE_ARTICLE_COPY, ENTRANCE_PREP_ARTICLE_PATH, ENTRANCE_PREP_PATH } from "@/lib/entrancePrep";
 
 const BASE = "https://www.getabarrel.com";
 
@@ -36,6 +37,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       changeFrequency: "yearly",
       priority: 0.3,
+    },
+    {
+      // 高校入学準備ハブ。トップの枠は期間限定だが、ページ自体は残すので常に載せる
+      url: `${BASE}${ENTRANCE_PREP_PATH}`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
+    {
+      url: `${BASE}${ENTRANCE_PREP_ARTICLE_PATH}`,
+      lastModified: new Date(ENTRANCE_ARTICLE_COPY.modified),
+      changeFrequency: "monthly",
+      priority: 0.8,
     },
   ];
 

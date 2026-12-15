@@ -13,7 +13,7 @@ const nextConfig = {
       // トップレベルルートは必ず除外する
       {
         source:
-          "/:slug((?!api|_next|articles|hub|blog|about|legal|search|category|feed|sitemap|robots|icon|apple-icon|favicon|images|logo)[^/.]+)",
+          "/:slug((?!api|_next|articles|hub|entrance-prep|blog|about|legal|search|category|feed|sitemap|robots|icon|apple-icon|favicon|images|logo)[^/.]+)",
         destination: "/articles/:slug",
         permanent: true,
       },
