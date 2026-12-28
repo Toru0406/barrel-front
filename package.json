@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "check:top-latest": "node scripts/check-top-latest.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.53.0",
