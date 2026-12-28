@@ -30,7 +30,9 @@ export const revalidate = 300;
 export default async function HomePage() {
   /* ---------- データ取得 ---------- */
   const [latestResult, popularSlugs, trendingSlugs] = await Promise.all([
-    // 研究記事だけで注目・最新の11本を埋めるため、比較記事が混ざる分を見込んで多めに取る
+    // 公開日の新しい順に40本。「最新」は全記事からヒーロー3本を除いた8本なので最低11本あれば足りる。
+    // ヒーローと人気フォールバック（researchPosts の先頭11本）は研究記事だけで埋めるため、
+    // 比較記事が混ざる分を見込んで多めに取る（40本中29本まで比較記事でも研究記事11本が確保できる）
     getPosts({ perPage: 40 }).catch(() => ({ posts: [] as WPPost[], total: 0, totalPages: 0 })),
     getPopularSlugs(8).catch(() => [] as string[]),
     getTrendingSlugSet().catch(() => new Set<string>()),
@@ -57,6 +59,7 @@ export default async function HomePage() {
   /* 研究記事と比較（PR）記事の枠を分ける（2026-11-11）。
      トップの「注目」「最新」「よく読まれている」が比較記事で埋まり、研究メディアの顔が見えなかった。
      比較記事は「テーマから探す」の「道具・サプリの選び方」列に集約する。
+     ※2026-12-28 に「最新」だけは全記事・日付順へ戻した（理由は下の latestList のコメント）。注目・よく読まれているは研究記事のまま。
      ★振り分けは isSponsored ではなくハブのカテゴリで行う。isSponsored は本文にもしもリンクがあれば真になり、
        中盤に文脈CTA（この記事の内容を実践する道具）を持つ研究記事まで外れてしまうため */
   const gearIds = new Set(HUBS.find((h) => h.id === "gear-supplement")?.wpCategoryIds ?? []);
@@ -71,7 +74,15 @@ export default async function HomePage() {
   const lead = researchPosts[0];
   const sub1 = researchPosts[1];
   const sub2 = researchPosts[2];
-  const latestList = researchPosts.slice(3, 11);
+  /* 「最新」だけは全記事・日付順（2026-12-28）。
+     研究記事の 3〜10 本目を出していたため、新着の研究記事はヒーローに消費され、新着の比較記事は除外されて、
+     「最新」の先頭が 12/15 で止まって見えた（12/21〜26 の新着が出ていなかった。/blog には出ていた）。
+     ヒーロー（研究メディアの顔）と「よく読まれている」は研究記事のままにし、「最新」は全記事から
+     ヒーロー表示済みの3本を除いた先頭8本にする。比較記事は ArticleListItem の PR バッジで見分けられる。
+     これで公開直後の1本は、研究記事ならヒーロー、比較記事なら「最新」の先頭に必ず出る。
+     本番の確認は npm run check:top-latest（scripts/check-top-latest.mjs） */
+  const heroIds = new Set([lead, sub1, sub2].filter((p): p is WPPost => !!p).map((p) => p.id));
+  const latestList = latestPosts.filter((p) => !heroIds.has(p.id)).slice(0, 8);
 
   /* ---------- レンダリング ---------- */
   return (
@@ -244,7 +255,8 @@ export default async function HomePage() {
       </section>
 
       {/* =====================================================
-          Section 3: 最新（8/4 グリッド）。研究記事だけ
+          Section 3: 最新（8/4 グリッド）。最新は全記事（比較記事も含む）からヒーロー表示分を除いた日付順、
+          よく読まれているは研究記事だけ
           ===================================================== */}
       <section aria-label="最新記事">
         <div
